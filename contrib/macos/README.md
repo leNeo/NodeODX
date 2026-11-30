@@ -7,12 +7,14 @@ It provides:
 
 - native ARM64 binaries compiled in Release mode with `-O3 -mcpu=native`;
 - OpenMP and Accelerate framework thread tuning;
+- Metal GPU acceleration for OpenMVS PatchMatch dense point cloud generation (`leNeo/openMVS-metal`);
 - ONNX Runtime CoreML acceleration for sky and background removal;
 - a persistent CoreML model cache;
-- automatic CPU fallback when CoreML cannot execute a model.
+- automatic CPU fallback when Metal or CoreML cannot execute.
 
-OpenMVS dense matching remains CPU-only. Its GPU implementation is CUDA-based
-and does not currently have a Metal backend.
+Pass `--no-gpu` to ODX (or set `ODM_NO_GPU=1`) to disable both CoreML and
+OpenMVS Metal acceleration. Set `OPENMVS_DISABLE_METAL=1` to force CPU-only
+OpenMVS dense matching while keeping CoreML enabled.
 
 ## Install
 
@@ -55,6 +57,7 @@ NODEODX_NATIVE_ROOT="/path/to/native/runtime"
 ODX_DIR=/path/to/ODX
 ODX_COREML_COMPUTE_UNITS=ALL
 ODX_COREML_PROFILE=0
+OPENMVS_DISABLE_METAL=0
 ```
 
 `ODX_COREML_COMPUTE_UNITS` accepts `ALL`, `CPUAndGPU`,

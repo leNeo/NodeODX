@@ -34,6 +34,7 @@ brew install \
     node \
     p7zip \
     python@3.12 \
+    suite-sparse \
     tbb
 
 mkdir -p "$(dirname "${ODX_DIR}")"
