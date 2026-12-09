@@ -3,12 +3,12 @@
 
 [[_overview]]
 == Overview
-REST API to access ODM
+REST API to access ODX
 
 
 === Version information
 [%hardbreaks]
-_Version_ : 2.3.1
+_Version_ : 2.4.0
 
 
 === Contact information
