@@ -24,18 +24,27 @@ performance_cores="$(
     sysctl -n hw.ncpu
 )"
 
-brew install \
-    boost \
-    cgal \
-    cmake \
-    eigen \
-    gdal \
-    libomp \
-    node \
-    p7zip \
-    python@3.12 \
-    suite-sparse \
+brew_formulas=(
+    boost
+    cgal
+    cmake
+    eigen
+    gdal
+    libomp
+    node
+    p7zip
+    python@3.12
+    suite-sparse
     tbb
+)
+
+for formula in "${brew_formulas[@]}"; do
+    if ! brew list --versions "${formula}" >/dev/null 2>&1; then
+        echo "Missing required Homebrew formula: ${formula}" >&2
+        echo "Install it manually before running this script (Homebrew is kept read-only here)." >&2
+        exit 1
+    fi
+done
 
 mkdir -p "$(dirname "${ODX_DIR}")"
 
@@ -65,7 +74,7 @@ fi
     # modifiés localement ; on les met de côté le temps du pull puis on les
     # réapplique, au lieu d'avorter la mise à jour.
     git pull --ff-only --autostash origin "${ODX_BRANCH}"
-    bash configure_macos.sh install "${performance_cores}"
+    ODX_BREW_CHECK_ONLY=1 bash configure_macos.sh install "${performance_cores}"
 )
 
 odx_python="${ODX_DIR}/venv/bin/python3"
