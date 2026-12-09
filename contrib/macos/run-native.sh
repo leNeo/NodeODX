@@ -60,6 +60,14 @@ mkdir -p \
     "${ODX_COREML_CACHE_DIR}"
 
 cd "${NODEODX_DIR}"
+
+# Re-install node dependencies when package.json changed since the last
+# install (e.g. after a git pull that added or removed a dependency).
+if [[ ! -f node_modules/.package-lock.json || package.json -nt node_modules/.package-lock.json ]]; then
+    echo "Installing NodeODX dependencies..."
+    npm install --omit=dev
+fi
+
 arguments=(
     index.js
     --odx_path "${ODX_DIR}"
